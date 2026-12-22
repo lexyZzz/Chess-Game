@@ -19,6 +19,4 @@ To see the finisher quickly, play **1. f3 e5 2. g4 Qh4#**. Choose **Replay** to 
 - `Assets/Chess/ReviewEngine.cs` ranks moves and assigns grades.
 - `Tests/Run.ps1` runs the rules and engine tests using Unity's bundled Mono on Windows. Run it from PowerShell with Unity installed at the default Hub location.
 
-## Repository history
 
-The initial feature commits reconstruct the December 16, 2026 project snapshot by topic using the source files' modification dates. The Git repository was initialized on December 22, 2026. The original snapshot had no Git history.
