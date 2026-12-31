@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0c12">
+<title>Chess · Local two-player</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="game.js"></script>
+</head>
+<body>
+<main id="home">
+  <div id="poster">
+    <img src="TitlePoster.png" alt="Chess" width="1600" height="960">
+    <nav aria-label="Main menu">
+      <button aria-label="Local play" id="play"></button>
+      <button aria-label="Review" id="review"></button>
+      <button aria-label="How to play" id="help"></button>
+    </nav>
+  </div>
+</main>
+<main hidden id="match">
+  <div id="board" aria-label="Chessboard"></div>
+  <aside>
+    <div class="top"><strong id="heading">LOCAL CHESS</strong><button id="menu">Menu</button></div>
+    <section id="live">
+      <h1 id="status" aria-live="polite"></h1>
+      <div id="hint"></div>
+      <div id="history"></div>
+      <div class="row"><button id="inspect">Review</button><button id="claim" hidden>Claim draw</button><button hidden id="replay">Replay</button></div>
+      <div class="row"><button id="undo">Undo</button><button id="flip">Flip</button><button class="gold" id="reset">New</button></div>
+    </section>
+    <section id="report" hidden>
+      <h1 id="ply"></h1>
+      <div id="grade" aria-live="polite"></div>
+      <div class="top"><span>White</span><b id="score"></b><span>Black</span></div>
+      <div id="bar"><div></div></div>
+      <strong id="side"></strong>
+      <div id="lines"></div>
+      <small>Local estimate · 3-ply search</small>
+      <div class="row"><button id="first">First</button><button id="prev">Prev</button><button id="next">Next</button><button id="last">Last</button></div>
+      <button class="gold" id="back">Back to game</button>
+    </section>
+  </aside>
+</main>
+<dialog id="guide">
+  <h1>How to play</h1>
+  <strong>01 / LOCAL PLAY</strong><p>Two players share this screen. White starts. Use Flip to switch sides.</p>
+  <strong>02 / MOVE</strong><p>Select a piece, then a marked square. Trap the enemy king in check to win.</p>
+  <strong>03 / REVIEW</strong><p>Step through the game and compare the top moves. Positive scores favor White. Back to game restores your match.</p>
+  <form method="dialog"><button class="gold">Back</button></form>
+</dialog>
+<dialog id="promotion"><h2>Promote pawn</h2><div class="row"></div><form method="dialog"><button>Cancel</button></form></dialog>
+<dialog id="confirm"><h2>Start a new game?</h2><p>This ends the current match.</p><form method="dialog" class="row"><button>Cancel</button><button id="yes" class="gold">New game</button></form></dialog>
+<main id="finish" hidden>
+  <div id="arena">
+    <div id="hero"></div><div id="king"></div><div id="slash"></div>
+    <img id="verdict" src="MateVerdict.png" alt="Checkmate">
+    <b id="winner"></b>
+    <button id="skip">Skip</button>
+    <div id="choices" class="row"><button id="again">Replay</button><button id="analyze">Review</button><button id="return">Board</button><button class="gold" id="new">New game</button></div>
+  </div>
+</main>
+<noscript>Enable JavaScript to play Chess.</noscript>
+</body>
+</html>
